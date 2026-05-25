@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>CSS 3D Sphere</title>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:black;
+    overflow:hidden;
+    perspective:1200px;
+}
+
+/* container */
+.threeD{
+    width:400px;
+    height:400px;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+}
+
+/* sphere */
+.sphere{
+    position:relative;
+    width:300px;
+    height:300px;
+
+    transform-style:preserve-3d;
+
+    animation: rotateSphere 10s linear infinite;
+}
+
+/* rings */
+.sphere .ring{
+    position:absolute;
+    top:50%;
+    left:50%;
+
+    border-radius:50%;
+    border:2px solid rgba(0,255,255,0.7);
+    
+
+    transform-style:preserve-3d;
+}
+
+@keyframes rotateSphere{
+    from{
+        transform:rotateX(75deg) rotateZ(0deg);
+    }
+    to{
+        transform:rotateX(75deg) rotateZ(360deg);
+    }
+}
+
+</style>
+</head>
+<body>
+
+<div class="threeD">
+    <div class="sphere"></div>
+</div>
+
+<script>
+
+const sphere = document.querySelector('.sphere');
+
+const total = 100;
+const radius = 200;
+
+for(let i = 0; i < total; i++){
+
+    // angle from top to bottom
+    let angle = (Math.PI / total) * i;
+
+    // sphere math
+    let y = Math.cos(angle) * radius;
+
+    // ring radius
+    let ringRadius = Math.sin(angle) * radius;
+
+    let ring = document.createElement('div');
+
+    ring.classList.add('ring');
+
+    ring.style.width = `${ringRadius * 2}px`;
+    ring.style.height = `${ringRadius * 2}px`;
+
+    ring.style.transform =
+    `
+    translate(-50%, -50%)
+    translateY(${y}px)
+    rotateX(90deg)
+    `;
+
+    sphere.appendChild(ring);
+}
+
+</script>
+
+</body>
+</html>

@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>3D Globe</title>
+    <style>
+    *{
+        margin:0;
+        padding:0;
+        box-sizing:border-box;
+    }
+    body{
+        height:100vh;
+        display:flex;
+        justify-content:center;
+        align-items:center;
+        background:black;
+        overflow:hidden;
+    }
+    .box{
+        width:500px;
+        height:500px;
+        perspective:1200px;
+        position:relative;
+    }
+    .globe{
+        --size:200px;
+        width:var(--size);
+        height:var(--size);
+        position:absolute;
+        top:50px;
+        left:50%;
+        transform-style:preserve-3d;
+        transform:
+        translate(-50%,-50%);
+        animation:rotate 10s linear infinite;
+    }
+    .ring{
+        position:absolute;
+        top:50%;
+        left:50%;
+        border-radius:50%;
+        border:1px solid cyan;
+        transform-style:preserve-3d;
+    }
+    .vertical{
+        width:var(--size);
+        height:var(--size);
+    }
+    .horizontal{
+        transform-origin:center;
+    }
+    @keyframes rotate{
+        from {
+            transform: translate(-50%,-50%)
+            rotateX(0deg) rotateY(0deg);
+        } to {
+            transform: translate(-50%,-50%)
+            rotateX(360deg) rotateY(360deg);
+        }
+    }
+    .code-box{
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%,-15%);
+        width: 500px;
+        height: 500px;
+        overflow: hidden;
+    }
+    .code-box>img{
+        width: 100%;
+        transform: translateY(100%);
+        animation: moveimg 25s linear 3s forwards;
+    }
+    @keyframes moveimg {
+        from{
+            transform: translateY(100%);
+        }to{
+            transform: translateY(-100%);
+        }
+    }
+    </style>
+</head>
+<body>
+    <div class="box">
+        <div class="globe"></div>
+    </div>
+    <div class="code-box">
+       <img src="code.png" alt="">
+    </div>
+<script>
+const globe = document.querySelector('.globe');
+const verticalSides = 24;
+for(let i = 0; i < verticalSides; i++){
+    let ring = document.createElement('div');
+    ring.className = 'ring vertical';
+    let angle = (360 / verticalSides) * i;
+    ring.style.transform = 
+    `translate(-50%,-50%) rotateY(${angle}deg)`;
+    globe.appendChild(ring);
+}
+const total = 20;
+const radius = 100;
+for(let i = 0; i <= total; i++){
+    let angle = (Math.PI / total) * i;
+    let y = Math.cos(angle) * radius;
+    let ringRadius = Math.sin(angle) * radius;
+    let ring = document.createElement('div');
+    ring.className = 'ring horizontal';
+    ring.style.width = `${ringRadius * 2}px`;
+    ring.style.height = `${ringRadius * 2}px`;
+    ring.style.transform =
+    `translate(-50%,-50%) translateY(${y}px) rotateX(90deg)`;
+    globe.appendChild(ring);
+}
+
+</script>
+</body>
+</html>
